@@ -1,0 +1,853 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CYBER-FOLIO // Fando Andrafi Naufal Athaa</title>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-main: #050811;
+            --bg-panel: #0c1324;
+            --bg-nav: rgba(5, 8, 17, 0.85);
+            --text-main: #e2e8f0;
+            --text-dim: #94a3b8;
+            --neon-cyan: #00f0ff;
+            --neon-pink: #ff007f;
+            --neon-purple: #9d4edd;
+            --border-neon: rgba(0, 240, 255, 0.25);
+            --grid-line: rgba(0, 240, 255, 0.06);
+        }
+
+        [data-theme="light"] {
+            --bg-main: #f1f5f9;
+            --bg-panel: #ffffff;
+            --bg-nav: rgba(241, 245, 249, 0.88);
+            --text-main: #0f172a;
+            --text-dim: #475569;
+            --neon-cyan: #0284c7;
+            --neon-pink: #db2777;
+            --neon-purple: #7c3aed;
+            --border-neon: rgba(2, 132, 199, 0.25);
+            --grid-line: rgba(2, 132, 199, 0.08);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            transition: background-color 0.35s ease, color 0.35s ease;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, .logo, .glitch-title, .cyber-go-btn, .sec-code, .avatar-caption {
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* =========================================
+           LAYAR PEMBUKA / TOMBOL GO
+           ========================================= */
+        .gateway-screen {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #050811;
+            color: #f8fafc;
+            transition: opacity 0.6s ease, transform 0.6s ease, visibility 0.6s;
+        }
+
+        .gateway-screen.exit {
+            opacity: 0;
+            transform: scale(1.08);
+            visibility: hidden;
+        }
+
+        .cyber-grid-bg {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(to right, rgba(0, 240, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(0, 240, 255, 0.08) 1px, transparent 1px);
+            background-size: 40px 40px;
+            mask-image: radial-gradient(circle at center, black 45%, transparent 90%);
+        }
+
+        .gateway-box {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            padding: 45px 35px;
+            max-width: 520px;
+            width: 90%;
+            background: rgba(12, 19, 36, 0.85);
+            border: 1px solid rgba(0, 240, 255, 0.4);
+            box-shadow: 0 0 40px rgba(0, 240, 255, 0.15), inset 0 0 20px rgba(255, 0, 127, 0.08);
+            clip-path: polygon(0 18px, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% calc(100% - 18px), calc(100% - 18px) 100%, 18px 100%, 0 calc(100% - 18px));
+        }
+
+        .sys-tag {
+            font-size: 0.78rem;
+            letter-spacing: 2px;
+            color: #00f0ff;
+            margin-bottom: 14px;
+        }
+
+        .glitch-title {
+            font-size: 3rem;
+            font-weight: 900;
+            letter-spacing: 4px;
+            color: #ffffff;
+            text-shadow: 2px 0 #ff007f, -2px 0 #00f0ff;
+            margin-bottom: 10px;
+        }
+
+        .gateway-sub {
+            color: #00f0ff;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+
+        .gateway-desc {
+            color: #94a3b8;
+            font-size: 0.92rem;
+            margin-bottom: 30px;
+        }
+
+        .cyber-go-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            padding: 15px 42px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #050811;
+            background: linear-gradient(90deg, #00f0ff, #ff007f);
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.6);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            clip-path: polygon(12px 0, 100% 0, calc(100% - 12px) 100%, 0 100%);
+            animation: pulseGo 1.8s infinite;
+        }
+
+        .cyber-go-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 0 35px rgba(255, 0, 127, 0.8);
+        }
+
+        @keyframes pulseGo {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 240, 255, 0.55); }
+            50% { box-shadow: 0 0 35px rgba(255, 0, 127, 0.75); }
+        }
+
+        .portfolio-wrapper.hidden {
+            display: none;
+        }
+
+        /* =========================================
+           NAVBAR & KONTROL MUSIK + DARK MODE
+           ========================================= */
+        .navbar {
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 7%;
+            background: var(--bg-nav);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-neon);
+        }
+
+        .logo {
+            font-size: 1.35rem;
+            font-weight: 900;
+            letter-spacing: 1px;
+        }
+
+        .logo span {
+            color: var(--neon-pink);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 24px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dim);
+            font-weight: 600;
+            font-size: 0.92rem;
+            transition: color 0.25s;
+        }
+
+        .nav-links a:hover {
+            color: var(--neon-cyan);
+        }
+
+        .nav-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cyber-ctrl-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: 6px;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-neon);
+            font-size: 0.85rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+        }
+
+        .cyber-ctrl-btn:hover {
+            border-color: var(--neon-cyan);
+            box-shadow: 0 0 12px rgba(0, 240, 255, 0.25);
+        }
+
+        .cyber-ctrl-btn.active-music {
+            border-color: var(--neon-pink);
+            box-shadow: 0 0 14px rgba(255, 0, 127, 0.45);
+        }
+
+        .cyber-ctrl-btn.active-music #musicIcon {
+            display: inline-block;
+            animation: spinNote 2.5s linear infinite;
+        }
+
+        @keyframes spinNote {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .hamburger {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--text-main);
+            font-size: 1.4rem;
+            cursor: pointer;
+        }
+
+        /* =========================================
+           HERO SECTION
+           ========================================= */
+        .hero {
+            min-height: 86vh;
+            padding: 60px 7%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 40px;
+            background-image:
+                linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+                linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+            background-size: 36px 36px;
+        }
+
+        .hero-text {
+            flex: 1.2;
+        }
+
+        .cyber-chip {
+            display: inline-block;
+            padding: 6px 14px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            letter-spacing: 1px;
+            color: var(--neon-cyan);
+            background: var(--bg-panel);
+            border-left: 3px solid var(--neon-pink);
+            margin-bottom: 16px;
+        }
+
+        .hero h1 {
+            font-size: 3.1rem;
+            line-height: 1.15;
+            margin-bottom: 14px;
+        }
+
+        .neon-cyan {
+            color: var(--neon-cyan);
+            text-shadow: 0 0 18px rgba(0, 240, 255, 0.35);
+        }
+
+        .hero-lead {
+            font-weight: 700;
+            color: var(--neon-pink);
+            margin-bottom: 12px;
+        }
+
+        .hero-copy {
+            color: var(--text-dim);
+            max-width: 550px;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .btn-neon {
+            padding: 12px 26px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-purple));
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: none;
+            border: none;
+            cursor: pointer;
+            clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .btn-neon:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 22px rgba(0, 240, 255, 0.45);
+        }
+
+        .btn-outline-neon {
+            padding: 11px 24px;
+            color: var(--neon-cyan);
+            border: 1px solid var(--neon-cyan);
+            text-decoration: none;
+            font-weight: 700;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .btn-outline-neon:hover {
+            background: var(--neon-cyan);
+            color: var(--bg-main);
+        }
+
+        /* Avatar */
+        .hero-avatar {
+            flex: 0.8;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .avatar-frame {
+            width: 280px;
+            height: 280px;
+            padding: 6px;
+            background: linear-gradient(135deg, var(--neon-cyan), var(--neon-pink));
+            clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+            animation: hoverBob 4s ease-in-out infinite;
+        }
+
+        .avatar-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            background: var(--bg-panel);
+            clip-path: polygon(14% 0, 100% 0, 100% 86%, 86% 100%, 0 100%, 0 14%);
+        }
+
+        @keyframes hoverBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+
+        .avatar-caption {
+            font-size: 0.78rem;
+            color: var(--text-dim);
+            letter-spacing: 1.5px;
+        }
+
+        /* =========================================
+           SECTION PROYEK, SERTIFIKAT, HOBI & KONTAK
+           ========================================= */
+        .section {
+            padding: 75px 7%;
+        }
+
+        .sec-head {
+            text-align: center;
+            margin-bottom: 42px;
+        }
+
+        .sec-code {
+            font-size: 0.8rem;
+            color: var(--neon-pink);
+            letter-spacing: 2px;
+        }
+
+        .sec-head h2 {
+            font-size: 2rem;
+            margin-top: 6px;
+        }
+
+        .project-grid, .cert-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 24px;
+        }
+
+        .cyber-card {
+            background: var(--bg-panel);
+            border: 1px solid var(--border-neon);
+            padding: 26px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            clip-path: polygon(0 12px, 12px 0, 100% 0, 100% calc(100% - 12px), calc(100% - 12px) 100%, 0 100%);
+        }
+
+        .cyber-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-cyan);
+            box-shadow: 0 10px 25px rgba(0, 240, 255, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        .tag-cyan { color: var(--neon-cyan); }
+        .tag-pink { color: var(--neon-pink); }
+        .tag-purple { color: var(--neon-purple); }
+        .year-tag { color: var(--text-dim); }
+
+        .cyber-card h3 {
+            font-size: 1.15rem;
+            margin-bottom: 10px;
+        }
+
+        .cyber-card p {
+            color: var(--text-dim);
+            font-size: 0.93rem;
+        }
+
+        /* Layout Khusus Section Hobi */
+        .hobby-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 20px;
+        }
+
+        .hobby-card {
+            position: relative;
+            background: var(--bg-panel);
+            border: 1px solid var(--border-neon);
+            border-left: 4px solid var(--neon-pink);
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+            clip-path: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+        }
+
+        .hobby-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--neon-cyan);
+            border-left-color: var(--neon-cyan);
+            box-shadow: 0 10px 24px rgba(0, 240, 255, 0.14);
+        }
+
+        .hobby-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hobby-icon {
+            font-size: 1.9rem;
+        }
+
+        .hobby-code {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--neon-cyan);
+            letter-spacing: 1px;
+        }
+
+        .hobby-card h3 {
+            font-size: 1.08rem;
+            color: var(--text-main);
+        }
+
+        .hobby-card p {
+            font-size: 0.9rem;
+            color: var(--text-dim);
+            line-height: 1.55;
+        }
+
+        /* Form Kontak */
+        .cyber-form {
+            max-width: 640px;
+            margin: 0 auto;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 13px 16px;
+            background: var(--bg-panel);
+            color: var(--text-main);
+            border: 1px solid var(--border-neon);
+            font-size: 0.95rem;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: var(--neon-cyan);
+        }
+
+        footer {
+            text-align: center;
+            padding: 28px 7%;
+            border-top: 1px solid var(--border-neon);
+            color: var(--text-dim);
+            font-size: 0.88rem;
+        }
+
+        /* Responsif */
+        @media (max-width: 768px) {
+            .hamburger { display: block; }
+            .nav-links {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 66px;
+                left: 0;
+                width: 100%;
+                background: var(--bg-panel);
+                padding: 20px 7%;
+                border-bottom: 1px solid var(--border-neon);
+            }
+            .nav-links.active { display: flex; }
+            .hero { flex-direction: column-reverse; text-align: center; padding-top: 35px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero-actions { justify-content: center; }
+            .avatar-frame { width: 220px; height: 220px; }
+            .form-row { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Audio Latar (Pastikan file musik.mp3 berada di folder yang sama) -->
+    <audio id="bgMusic" preload="auto" loop>
+        <source src="musik.mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- LAYAR PEMBUKA (GATEWAY / SPLASH SCREEN) -->
+    <div id="introGateway" class="gateway-screen">
+        <div class="cyber-grid-bg"></div>
+        <div class="gateway-box">
+            <div class="sys-tag">SYS.STATUS // ONLINE_2026</div>
+            <h1 class="glitch-title" data-text="FANDO.SYS">FANDO.SYS</h1>
+            <p class="gateway-sub">Fando Andrafi Naufal Athaa • XI TJKT 1</p>
+            <p class="gateway-desc">Tekan tombol <strong>GO</strong> untuk menginisialisasi antarmuka portofolio.</p>
+            <button id="goBtn" type="button" class="cyber-go-btn">
+                <span class="btn-label">GO</span>
+                <span class="btn-arrow">&rarr;</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- KONTEN UTAMA PORTOFOLIO -->
+    <div id="mainPortfolio" class="portfolio-wrapper hidden">
+
+        <!-- Navbar -->
+        <nav class="navbar">
+            <div class="logo">FANDO<span>//CYBER</span></div>
+
+            <ul class="nav-links" id="navLinks">
+                <li><a href="#beranda">Beranda</a></li>
+                <li><a href="#proyek">Proyek</a></li>
+                <li><a href="#sertifikat">Sertifikat</a></li>
+                <li><a href="#hobi">Hobi</a></li>
+                <li><a href="#kontak">Kontak</a></li>
+            </ul>
+
+            <!-- Tombol Musik Play/Pause di sebelah tombol Dark/Light Mode -->
+            <div class="nav-controls">
+                <button id="musicBtn" type="button" class="cyber-ctrl-btn" title="Putar / Jeda Musik">
+                    <span id="musicIcon">🎵</span>
+                    <span id="musicText">Play</span>
+                </button>
+                <button id="themeBtn" type="button" class="cyber-ctrl-btn" title="Ganti Mode Gelap / Terang">
+                    <span id="themeIcon">☀️</span>
+                </button>
+                <button class="hamburger" id="hamburgerBtn" type="button">&#9776;</button>
+            </div>
+        </nav>
+
+        <!-- Hero Section -->
+        <header id="beranda" class="hero">
+            <div class="hero-text">
+                <div class="cyber-chip">NODE: XI-TJKT-1 // SMKN 1 BLITAR</div>
+                <h1>Fando Andrafi <br><span class="neon-cyan">Naufal Athaa</span></h1>
+                <p class="hero-lead">Junior Web Developer • Network Topology Designer • Database Architect</p>
+                <p class="hero-copy">Merancang sistem web responsif, menyusun topologi jaringan terstruktur, dan mengelola basis data dengan pendekatan modern.</p>
+                <div class="hero-actions">
+                    <a href="#proyek" class="btn-neon">Lihat Proyek</a>
+                    <a href="#sertifikat" class="btn-outline-neon">Sertifikat</a>
+                </div>
+            </div>
+
+            <div class="hero-avatar">
+                <div class="avatar-frame">
+                    <img src="profil.JPEG" alt="Foto Profil Fando Andrafi Naufal Athaa">
+                </div>
+                <div class="avatar-caption">ID_USER // FANDO_N.A</div>
+            </div>
+        </header>
+
+        <!-- [01] Proyek -->
+        <section id="proyek" class="section">
+            <div class="sec-head">
+                <span class="sec-code">[01] SELECTED PROJECTS</span>
+                <h2>Proyek Unggulan</h2>
+            </div>
+            <div class="project-grid" id="projectGrid"></div>
+        </section>
+
+        <!-- [02] Sertifikat & Penghargaan -->
+        <section id="sertifikat" class="section">
+            <div class="sec-head">
+                <span class="sec-code">[02] ACHIEVEMENTS & CERTIFICATES</span>
+                <h2>Sertifikat & Penghargaan</h2>
+            </div>
+            <div class="cert-grid">
+                <div class="cyber-card">
+                    <div class="card-top">
+                        <span class="tag-pink">JUARA II</span>
+                        <span class="year-tag">2022</span>
+                    </div>
+                    <h3>Piala Soeratin U-13</h3>
+                    <p>Kompetisi Internal Sepak Bola Asosiasi PSSI Kota Blitar — SSB Surya Muda.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-top">
+                        <span class="tag-cyan">JUARA IV</span>
+                        <span class="year-tag">2021</span>
+                    </div>
+                    <h3>Kompetisi Internal U-12</h3>
+                    <p>Piagam Penghargaan Kelompok Umur 12 Tahun Asosiasi PSSI Kota Blitar.</p>
+                </div>
+
+                <div class="cyber-card">
+                    <div class="card-top">
+                        <span class="tag-purple">SERTIFIKAT</span>
+                        <span class="year-tag">2026</span>
+                    </div>
+                    <h3>Pondok Ramadan 1446 H</h3>
+                    <p>Kegiatan Pondok Pesantren Asrama Perguruan Islam Salafiyyah (APIS) Sanan, Gondang, Blitar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- [03] Hobi (Di atas Kirim Pesan) -->
+        <section id="hobi" class="section">
+            <div class="sec-head">
+                <span class="sec-code">[03] HOBBIES & INTERESTS</span>
+                <h2>Hobi & Minat</h2>
+            </div>
+            <div class="hobby-grid">
+                <div class="hobby-card">
+                    <div class="hobby-header">
+                        <span class="hobby-icon">⚽</span>
+                        <span class="hobby-code">HOBBY_01</span>
+                    </div>
+                    <h3>Sepak Bola</h3>
+                    <p>Berlatih di lapangan, mengikuti kompetisi lokal, serta mengamati pertandingan sepak bola.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-header">
+                        <span class="hobby-icon">🎮</span>
+                        <span class="hobby-code">HOBBY_02</span>
+                    </div>
+                    <h3>Gaming</h3>
+                    <p>Bermain game kompetitif maupun kasual untuk mengisi waktu luang dan melatih refleks strategi.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-header">
+                        <span class="hobby-icon">💻</span>
+                        <span class="hobby-code">HOBBY_03</span>
+                    </div>
+                    <h3>Ngoding & Jaringan</h3>
+                    <p>Mengeksplorasi tampilan antarmuka web modern, database, dan simulasi jaringan komputer.</p>
+                </div>
+
+                <div class="hobby-card">
+                    <div class="hobby-header">
+                        <span class="hobby-icon">🎧</span>
+                        <span class="hobby-code">HOBBY_04</span>
+                    </div>
+                    <h3>Mendengarkan Musik</h3>
+                    <p>Menikmati musik elektronik dan rock sebagai teman fokus saat mengerjakan proyek atau belajar.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- [04] Kontak / Kirim Pesan -->
+        <section id="kontak" class="section">
+            <div class="sec-head">
+                <span class="sec-code">[04] TRANSMISSION</span>
+                <h2>Kirim Pesan</h2>
+            </div>
+            <form id="contactForm" class="cyber-form">
+                <div class="form-row">
+                    <input type="text" placeholder="Nama Anda" required>
+                    <input type="email" placeholder="Email Anda" required>
+                </div>
+                <textarea rows="4" placeholder="Tulis pesan untuk Fando..." required></textarea>
+                <button type="submit" class="btn-neon">Kirim Transmisi</button>
+            </form>
+        </section>
+
+        <footer>
+            <p>FANDO.SYS // Fando Andrafi Naufal Athaa • XI TJKT 1 • SMKN 1 Blitar • 2026</p>
+        </footer>
+    </div>
+
+    <script>
+        // 1. Tombol "GO" untuk Masuk ke Portofolio
+        const goBtn = document.getElementById('goBtn');
+        const introGateway = document.getElementById('introGateway');
+        const mainPortfolio = document.getElementById('mainPortfolio');
+
+        goBtn.addEventListener('click', () => {
+            introGateway.classList.add('exit');
+            setTimeout(() => {
+                introGateway.style.display = 'none';
+                mainPortfolio.classList.remove('hidden');
+            }, 550);
+        });
+
+        // 2. Toggle Dark / Light Mode
+        const themeBtn = document.getElementById('themeBtn');
+        const themeIcon = document.getElementById('themeIcon');
+        const htmlEl = document.documentElement;
+
+        const savedTheme = localStorage.getItem('cyber-portfolio-theme') || 'dark';
+        htmlEl.setAttribute('data-theme', savedTheme);
+        themeIcon.textContent = savedTheme === 'dark' ? '☀️' : '🌙';
+
+        themeBtn.addEventListener('click', () => {
+            const current = htmlEl.getAttribute('data-theme');
+            const next = current === 'dark' ? 'light' : 'dark';
+            htmlEl.setAttribute('data-theme', next);
+            localStorage.setItem('cyber-portfolio-theme', next);
+            themeIcon.textContent = next === 'dark' ? '☀️' : '🌙';
+        });
+
+        // 3. Kontrol Musik Play / Pause
+        const bgMusic = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('musicBtn');
+        const musicText = document.getElementById('musicText');
+        bgMusic.volume = 0.5;
+
+        musicBtn.addEventListener('click', async () => {
+            if (!bgMusic.paused) {
+                bgMusic.pause();
+                musicBtn.classList.remove('active-music');
+                musicText.textContent = 'Play';
+            } else {
+                try {
+                    await bgMusic.play();
+                    musicBtn.classList.add('active-music');
+                    musicText.textContent = 'Pause';
+                } catch (err) {
+                    alert('Musik gagal diputar. Pastikan file "musik.mp3" ada di folder yang sama dengan index.html dan ekstensinya tidak ganda (musik.mp3.mp3).');
+                }
+            }
+        });
+
+        // 4. Hamburger Menu Mobile
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const navLinks = document.getElementById('navLinks');
+
+        hamburgerBtn.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+        });
+
+        // 5. Render Proyek Dinamis
+        const projects = [
+            {
+                code: "PRJ-01 // WEB POS",
+                tagClass: "tag-cyan",
+                title: "Aplikasi Web Kasir",
+                desc: "Sistem kasir berbasis web untuk pencatatan transaksi penjualan, kalkulasi otomatis, dan pengelolaan data produk."
+            },
+            {
+                code: "PRJ-02 // NETWORK",
+                tagClass: "tag-pink",
+                title: "Topologi Jaringan",
+                desc: "Perancangan dan simulasi topologi jaringan komputer lengkap dengan pengalamatan IP, subnetting, dan alur konektivitas."
+            },
+            {
+                code: "PRJ-03 // DATABASE",
+                tagClass: "tag-purple",
+                title: "Database",
+                desc: "Perancangan skema tabel, relasi antar data, dan query basis data terstruktur untuk mendukung aplikasi sistem informasi."
+            }
+        ];
+
+        const projectGrid = document.getElementById('projectGrid');
+        projects.forEach(prj => {
+            const card = document.createElement('div');
+            card.className = 'cyber-card';
+            card.innerHTML = `
+                <div class="card-top">
+                    <span class="${prj.tagClass}">${prj.code}</span>
+                    <span class="year-tag">ACTIVE</span>
+                </div>
+                <h3>${prj.title}</h3>
+                <p>${prj.desc}</p>
+            `;
+            projectGrid.appendChild(card);
+        });
+
+        // 6. Form Kontak
+        document.getElementById('contactForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Pesan berhasil dikirim! Terima kasih telah menghubungi Fando Andrafi Naufal Athaa.');
+            this.reset();
+        });
+    </script>
+</body>
+</html>
